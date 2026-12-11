@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bound may be zero. The strict inequality excludes the empty digraph and does not impose a maximum order or a witness at every order.",
+      "clause": "unbounded-vertex-count",
+      "conclusion": "The strict bound yields pairwise nonisomorphic witnesses by taking strictly increasing orders. An infinite pairwise nonisomorphic family has unbounded order by finiteness at each bounded order.",
+      "definitions": "Numbering a finite vertex set by the corresponding finite type preserves each condition. At bounded vertex count there are only finitely many binary relations on the numbered sets.",
+      "dependencies": "The equivalence uses finite enumeration of arc relations and invariance under vertex relabeling, together with all the conjuncts below the quantifiers.",
+      "hypotheses": "The bound is arbitrary and the witnesses must satisfy all the displayed graph properties simultaneously. No field size or prescribed construction is assumed.",
+      "nonvacuity": "A family of bounded order, even with infinitely many labelings, cannot supply a witness above every bound. The graph conditions still have to be met.",
+      "quantifiers": "For every natural number bound the target requires some vertex count and some arc relation, with the same witnesses subject to every subsequent conjunct.",
+      "scope_and_credit": "This is the affirmative proposition from the opening paragraph of Section Four by Razafimahatratra, with the infinite family expressed by unbounded order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order zero is precluded by the outer bound. Order one admits only an empty arc relation, which gives a diagonal matrix and fails the spectral conjunct.",
+      "clause": "finite-loopless-domain",
+      "conclusion": "The diagonal condition forces every adjacency matrix diagonal entry to vanish and gives a loopless digraph on the witnessing finite vertex set.",
+      "definitions": "The vertex type Fin n is finite. An arc is a binary proposition and irreflexivity is the condition that no vertex is related to itself.",
+      "dependencies": "The adjacency matrix uses this same arc relation. Finite loopless factors in the last clause follow the same definition.",
+      "hypotheses": "The domain is the class of finite loopless directed graphs from the opening definitions. Opposite arcs between distinct vertices remain permitted.",
+      "nonvacuity": "Looplessness is a substantive constraint on the witness even though the rest of its arc relation is unrestricted at the point of quantification.",
+      "quantifiers": "For each witnessing arc relation the diagonal is excluded at every vertex. The product condition separately imposes the same loop exclusion on each factor.",
+      "scope_and_credit": "Section One, first paragraph, supplies the finite digraph and arc conventions used in the author’s question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton and one-part partitions are always invariant. At order one they coincide and the graph still fails the spectral conjunct.",
+      "clause": "vertex-primitivity",
+      "conclusion": "The equivalence relation must be equality or universal. Reflexivity turns the implication from relatedness to equality into the singleton partition condition.",
+      "definitions": "The automorphism predicate is the preservation and reflection of arcs by a vertex permutation. Invariant vertex partitions correspond to invariant equivalence relations.",
+      "dependencies": "The same isAutomorphism predicate defined above the conjunction governs both the vertex action and the arc action.",
+      "hypotheses": "Each tested relation is an equivalence relation. Invariance is imposed under the entire automorphism group, acting on both entries of the relation.",
+      "nonvacuity": "Explicit vertex transitivity is required. The partition clause further excludes every invariant partition with more than one part and a nonsingleton part.",
+      "quantifiers": "For every ordered pair of vertices an automorphism carries the first to the second. Every equivalence relation invariant under every automorphism is tested.",
+      "scope_and_credit": "The author defines vertex primitivity by the action of the full automorphism group in the second paragraph of Section One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the arc set is empty then the pairwise clause is vacuous. Such an arc relation gives a zero adjacency matrix and cannot meet the spectral conjunct.",
+      "clause": "arc-transitivity",
+      "conclusion": "An automorphism sends the source of the first arc to the source of the second and the corresponding target to the second target.",
+      "definitions": "An arc is an ordered pair satisfying the same arc relation used in the adjacency matrix. The automorphism maps the two endpoints in their stated order.",
+      "dependencies": "The permutation need not be chosen uniformly over pairs of arcs. The vertex and partition conditions use the same automorphism predicate.",
+      "hypotheses": "Both ordered pairs must satisfy the arc predicate. The map is a vertex permutation that preserves and reflects the arc relation for every ordered pair.",
+      "nonvacuity": "In any qualifying graph the adjacency matrix is nonzero because the zero matrix is diagonalizable, so the same action is transitive on an inhabited arc set.",
+      "quantifiers": "The clause quantifies over four vertices and requires an automorphism for every ordered pair of arcs given by their respective endpoints.",
+      "scope_and_credit": "The second paragraph of Section One defines arc transitivity by the full automorphism group acting on the directed arc relation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Absent arcs give zero entries, including all diagonal entries. If both directions occur then both corresponding entries are one.",
+      "clause": "complex-adjacency-matrix",
+      "conclusion": "The resulting square matrix is the adjacency matrix of the same graph that appears in the group action and product clauses.",
+      "definitions": "The complex entry is one when the arc from the row vertex to the column vertex holds and zero otherwise.",
+      "dependencies": "The matrix definition uses the same numbering of vertices as the arc relation, and its complex values are used in the spectral clause.",
+      "hypotheses": "The vertex set is finite and loopless, and the coefficients belong to the complex numbers as required by the diagonalizability definition.",
+      "nonvacuity": "The matrix is determined by the chosen relation, so the subsequent condition cannot be satisfied by selecting a different matrix.",
+      "quantifiers": "For each witnessing finite vertex set the matrix is defined at every row and column, both indexed by that same vertex set.",
+      "scope_and_credit": "Section One, first paragraph, gives this row-to-column convention and the complex field for diagonalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero adjacency matrix or any diagonal adjacency matrix meets the positive diagonalization criterion with the identity basis, so it cannot satisfy this conjunct.",
+      "clause": "non-diagonalizability",
+      "conclusion": "No such basis matrix and diagonal matrix obey the displayed identity. Multiplying by the inverse gives the usual condition of similarity to a diagonal matrix.",
+      "definitions": "A unit is an invertible matrix. Diagonality is exactly the vanishing of all off-diagonal entries. The multiplication order gives the similarity equation.",
+      "dependencies": "The symbol A is bound to the previously defined adjacency matrix. Matrix multiplication and units are used from Mathlib on the finite vertex type.",
+      "hypotheses": "The candidate basis matrix must be invertible and the second matrix diagonal. The adjacency matrix uses complex coefficients on the same finite index set.",
+      "nonvacuity": "The additional spectral condition excludes every diagonalizable witness. The existence of a zero eigenvalue alone leaves this condition unresolved.",
+      "quantifiers": "The existential quantifier over a pair of complex square matrices on the witnessing vertex set is negated for each witness.",
+      "scope_and_credit": "The matrix similarity definition is from Section One, first paragraph. The fourth section asks for graphs whose adjacency matrices fail that criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty factor gives no product vertices. A one-vertex loopless factor makes the product edgeless. The spectral conjunct excludes either case.",
+      "clause": "no-nontrivial-direct-product",
+      "conclusion": "For every such factor pair there is no vertex bijection for which the witness arc predicate is equivalent to the conjunction of the two factor arcs.",
+      "definitions": "The product vertex set consists of ordered pairs. A product arc requires a directed arc in each coordinate, and an isomorphism is a bijection preserving and reflecting arcs.",
+      "dependencies": "The equivalence uses both directions of adjacency preservation. Finite factor vertex sets can be numbered independently without changing the product isomorphism test.",
+      "hypotheses": "Each factor has at least two vertices and no loops. There is no additional symmetry, connectivity or spectral assumption on the factors.",
+      "nonvacuity": "This condition rules out all factor pairs in the specified domain, including powers of a fixed nontrivial digraph of exponent at least two.",
+      "quantifiers": "The quantification covers every pair of natural number factor orders exceeding one and every loopless arc relation on the corresponding two vertex types.",
+      "scope_and_credit": "The question in Section Four refers back to the direct product in Section One. The target spells this out as exclusion of each nontrivial product decomposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "289eb1fecd9c3a03c7954b304aba34960ea3d465d67beaa9985e74bc969e3636",
+  "repository": "lean4human/L4H-20261211-153642-2957-InfiniteFamilyOfPrimitiveDigraphsOutsideDirectProducts",
+  "reviewer_operation": "site-review-0b0aaU0Egvqo2ah93t1SQBLE5W2_P3ieDEItYATbN7w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source gives one unnumbered existence question in the opening paragraph of Section Four. The frozen manuscript supplies all of its conditions using the definitions in Section One. Unbounded order is equivalent to the requested infinite family up to isomorphism because there are finitely many labeled loopless digraphs at each order. The clauses account for the finite loopless domain, full group actions, complex adjacency and failure of diagonalization, and the exclusion of product decompositions. The two-factor test uses the direct product from Section One, and any decomposition with a factor of order at most one would yield an empty vertex set or a zero adjacency matrix. The neighboring conjecture and the subquestions about the fixed Cayley digraphs have their own stated domains and are outside this existential assertion.",
+  "source_digest": "0f8f487b66cdb6a6b6ca1ab397cf20fc7d0508d2c2565b76a170ba1559acd86f",
+  "target_id": "proposition"
+}
