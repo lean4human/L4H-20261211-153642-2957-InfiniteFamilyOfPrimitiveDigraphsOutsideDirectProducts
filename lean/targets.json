@@ -24,6 +24,30 @@
           "value": "肯定的答案将给出顶点数任意大的有向图。这些图的全自同构群在顶点上本原、在弧上传递，邻接矩阵不可对角化，并且各图在论文定义的直积下均不可分解。"
         }
       },
+      "review": {
+        "boundary_cases": "The initial bound can be zero. Edgeless graphs are excluded by the spectral clause. An empty or one-vertex loopless factor cannot yield a qualifying witness, which justifies the nontrivial factor condition.",
+        "correspondence": {
+          "conclusion": "For every natural number bound there is one larger witnessing digraph that has primitive vertex action, transitive arc action, a non-diagonalizable adjacency matrix and no nontrivial direct product decomposition.",
+          "correspondence": "Finite vertex labeling yields the witness and factor types. Arc-preserving permutations, invariant equivalence relations, the complex similarity test, and adjacency-preserving product bijections implement the source definitions.",
+          "definitions": "Section One defines finite loopless digraphs, complex adjacency and diagonalization, the full automorphism action on vertices and arcs, and the coordinatewise direct product.",
+          "hypotheses": "The witness is a finite loopless digraph and any hypothetical factors are finite and loopless. Diagonalizability is assessed over the complex numbers.",
+          "reviewer": "site-review-0b0aaU0Egvqo2ah93t1SQBLE5W2_P3ieDEItYATbN7w",
+          "scope": "The question is the author’s unnumbered existence question in the opening paragraph of Section Four. Its quantifiers range over arbitrary finite digraphs and the direct product defined before Corollary One point Three.",
+          "source_statement": "The opening paragraph of Section Four asks for an infinite family of non-diagonalizable vertex-primitive arc-transitive digraphs which do not come from digraph products."
+        },
+        "dependencies": "The source supplies the graph, group action, adjacency and product definitions. The reformulation uses finiteness of the isomorphism types at each order. The frozen target imports Mathlib for the underlying finite types, equivalences and matrices.",
+        "domains": "Vertex counts and bounds are natural numbers, arc relations live on finite vertex sets, automorphisms are vertex permutations, and adjacency matrices have complex coefficients.",
+        "evidence": {
+          "audit_sha256": "a0a63f367824ee14007d716816e189d98077d1bbb0a8a7c119fdc8c9d46d3186",
+          "owner_pull_request": 1,
+          "proposal_sha256": "289eb1fecd9c3a03c7954b304aba34960ea3d465d67beaa9985e74bc969e3636"
+        },
+        "nonvacuity": "Any fixed finite collection has bounded order, and the direct powers from the source eventually have a nontrivial product decomposition. A witness must meet every condition above the chosen bound.",
+        "preparer": "site-publication-ee3ea473eb16346a5360213ec7bc39e8aab219f7",
+        "reviewer": "site-review-0b0aaU0Egvqo2ah93t1SQBLE5W2_P3ieDEItYATbN7w",
+        "source_sha256": "0f8f487b66cdb6a6b6ca1ab397cf20fc7d0508d2c2565b76a170ba1559acd86f",
+        "target_digest": "ff7cc39d28510fcf5fbc3cfe7381014d7081536598fa9c76fdd0bf2a803f54ec"
+      },
       "source": {
         "authors": [
           "Andriaherimanana Sarobidy Razafimahatratra"
@@ -34,7 +58,7 @@
         "revision": "ee3ea473eb16346a5360213ec7bc39e8aab219f7",
         "sha256": "0f8f487b66cdb6a6b6ca1ab397cf20fc7d0508d2c2565b76a170ba1559acd86f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ff7cc39d28510fcf5fbc3cfe7381014d7081536598fa9c76fdd0bf2a803f54ec"
     }
   }
