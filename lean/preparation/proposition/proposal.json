@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an infinite family of pairwise nonisomorphic finite loopless digraphs satisfying all the conditions below? Equivalently, for every $N\\in\\mathbb{N}$, does there exist such a digraph $X=(V,\\to_X)$ with $|V|>N$?",
+      "id": "unbounded-vertex-count",
+      "lean_fragment": "∀ vertexBound : ℕ,\n      ∃ (n : ℕ) (arc : Fin n → Fin n → Prop),\n        let isAutomorphism (e : Equiv.Perm (Fin n)) : Prop :=\n          ∀ u v, arc (e u) (e v) ↔ arc u v\n        let A : Matrix (Fin n) (Fin n) ℂ :=\n          fun u v => if arc u v then 1 else 0\n        vertexBound < n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every digraph is finite and has no loops.",
+      "id": "finite-loopless-domain",
+      "lean_fragment": "∃ (n : ℕ) (arc : Fin n → Fin n → Prop),\n        let isAutomorphism (e : Equiv.Perm (Fin n)) : Prop :=\n          ∀ u v, arc (e u) (e v) ↔ arc u v\n        let A : Matrix (Fin n) (Fin n) ℂ :=\n          fun u v => if arc u v then 1 else 0\n        vertexBound < n ∧\n        (∀ u, ¬ arc u u) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. The full automorphism group of $X$ acts transitively on $V$, and its only invariant vertex partitions are the singleton partition and the one-part partition.",
+      "id": "vertex-primitivity",
+      "lean_fragment": "(∀ u v, ∃ e : Equiv.Perm (Fin n), isAutomorphism e ∧ e u = v) ∧\n        (∀ R : Fin n → Fin n → Prop,\n          Equivalence R →\n          (∀ (e : Equiv.Perm (Fin n)), isAutomorphism e →\n            ∀ u v, R (e u) (e v) ↔ R u v) →\n          (∀ u v, R u v → u = v) ∨ (∀ u v, R u v)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. The full automorphism group acts transitively on the ordered arcs of $X$.",
+      "id": "arc-transitivity",
+      "lean_fragment": "(∀ u v s t, arc u v → arc s t →\n          ∃ e : Equiv.Perm (Fin n), isAutomorphism e ∧ e u = s ∧ e v = t) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The adjacency matrix $A_X$ over $\\mathbb{C}$ has entry $1$ at $(u,v)$ if $u\\to_X v$ and $0$ otherwise.",
+      "id": "complex-adjacency-matrix",
+      "lean_fragment": "let A : Matrix (Fin n) (Fin n) ℂ :=\n          fun u v => if arc u v then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is no invertible complex matrix $P$ and diagonal complex matrix $D$ satisfying $A_XP=PD$.",
+      "id": "non-diagonalizability",
+      "lean_fragment": "(¬ ∃ P D : Matrix (Fin n) (Fin n) ℂ,\n          IsUnit P ∧ (∀ u v, u ≠ v → D u v = 0) ∧ A * P = P * D) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4. For any two finite loopless digraphs $Y,Z$ with at least two vertices each, $X$ is not isomorphic to $Y\\times Z$. This direct product has vertex set $V(Y)\\times V(Z)$ and its arcs satisfy\n$$\n(y,z)\\to_{Y\\times Z}(y',z')\\quad\\Longleftrightarrow\\quad y\\to_Y y'\\ \\text{and}\\ z\\to_Z z'.\n$$",
+      "id": "no-nontrivial-direct-product",
+      "lean_fragment": "(∀ r s : ℕ, 1 < r → 1 < s →\n          ∀ (leftArc : Fin r → Fin r → Prop) (rightArc : Fin s → Fin s → Prop),\n            (∀ u, ¬ leftArc u u) →\n            (∀ v, ¬ rightArc v v) →\n            ¬ ∃ e : Fin n ≃ (Fin r × Fin s),\n              ∀ u v, arc u v ↔ leftArc (e u).1 (e v).1 ∧ rightArc (e u).2 (e v).2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ee3ea473eb16346a5360213ec7bc39e8aab219f7",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement uses a natural number bound on vertex count and expresses primitivity, arc transitivity, failure of complex diagonalization and exclusion of nontrivial direct product decompositions.",
+      "credit": "Andriaherimanana Sarobidy Razafimahatratra posed the question in the opening paragraph of Section Four of the first arXiv version. The author established the finite range construction in Theorem One point Two and the direct product family in Corollary One point Three.",
+      "motivation": "The paper produces arbitrarily large examples by taking direct powers of a digraph. The question asks for arbitrarily large examples that are indecomposable for the direct product.",
+      "statement": "Does there exist an infinite family of pairwise nonisomorphic finite loopless digraphs satisfying all the conditions below? Equivalently, for every $N\\in\\mathbb{N}$, does there exist such a digraph $X=(V,\\to_X)$ with $|V|>N$?\n\n1. The full automorphism group of $X$ acts transitively on $V$, and its only invariant vertex partitions are the singleton partition and the one-part partition.\n2. The full automorphism group acts transitively on the ordered arcs of $X$.\n3. The adjacency matrix $A_X$ over $\\mathbb{C}$ has entry $1$ at $(u,v)$ if $u\\to_X v$ and $0$ otherwise. There is no invertible complex matrix $P$ and diagonal complex matrix $D$ satisfying $A_XP=PD$.\n4. For any two finite loopless digraphs $Y,Z$ with at least two vertices each, $X$ is not isomorphic to $Y\\times Z$. This direct product has vertex set $V(Y)\\times V(Z)$ and its arcs satisfy\n$$\n(y,z)\\to_{Y\\times Z}(y',z')\\quad\\Longleftrightarrow\\quad y\\to_Y y'\\ \\text{and}\\ z\\to_Z z'.\n$$",
+      "title": "An infinite family of non-diagonalizable vertex-primitive arc-transitive digraphs outside direct products"
+    },
+    "zh": {
+      "contribution": "形式化命题使用任意自然数作为顶点数下界，明确表达顶点本原性、弧传递性、复邻接矩阵不可对角化，以及排除非平凡直积分解的条件。",
+      "credit": "Andriaherimanana Sarobidy Razafimahatratra 在论文预印本第一版第四节首段提出此问，并在定理一点二给出有限参数范围的构造，在推论一点三给出由直积得到的无限族。",
+      "motivation": "论文通过有向图的直积幂构造了顶点数任意大的例子。原作者进一步询问，能否得到顶点数任意大且各成员都不能分解为非平凡直积的例子。",
+      "statement": "是否存在一个由两两不同构的有限无自环有向图组成的无限族，使得每个成员都满足以下条件？等价地，是否对每个 $N\\in\\mathbb{N}$ 都存在满足这些条件的有向图 $X=(V,\\to_X)$，且 $|V|>N$？\n\n1. $X$ 的全体自同构组成的群在 $V$ 上传递作用，且在该作用下不变的顶点划分只有单点划分和只有一个部分的划分。\n2. 全体自同构组成的群在 $X$ 的有序弧上作用传递。\n3. 以 $\\mathbb{C}$ 为系数的邻接矩阵 $A_X$ 在 $u\\to_X v$ 时的 $(u,v)$ 元为 $1$，其余为 $0$。不存在可逆复矩阵 $P$ 和对角复矩阵 $D$ 使得 $A_XP=PD$。\n4. 对任意两个各有至少两个顶点的有限无自环有向图 $Y,Z$，$X$ 都不同构于 $Y\\times Z$。这个直积的顶点集为 $V(Y)\\times V(Z)$，弧由下式给出\n$$\n(y,z)\\to_{Y\\times Z}(y',z')\\quad\\Longleftrightarrow\\quad y\\to_Y y'\\ \\text{且}\\ z\\to_Z z'.\n$$",
+      "title": "不可分解为直积的不可对角化顶点本原弧传递有向图无限族"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-153642-2957-InfiniteFamilyOfPrimitiveDigraphsOutsideDirectProducts",
+  "review_scope": {
+    "boundary_cases": "The initial bound can be zero. Edgeless graphs are excluded by the spectral clause. An empty or one-vertex loopless factor cannot yield a qualifying witness, which justifies the nontrivial factor condition.",
+    "correspondence": {
+      "conclusion": "For every natural number bound there is one larger witnessing digraph that has primitive vertex action, transitive arc action, a non-diagonalizable adjacency matrix and no nontrivial direct product decomposition.",
+      "correspondence": "Finite vertex labeling yields the witness and factor types. Arc-preserving permutations, invariant equivalence relations, the complex similarity test, and adjacency-preserving product bijections implement the source definitions.",
+      "definitions": "Section One defines finite loopless digraphs, complex adjacency and diagonalization, the full automorphism action on vertices and arcs, and the coordinatewise direct product.",
+      "hypotheses": "The witness is a finite loopless digraph and any hypothetical factors are finite and loopless. Diagonalizability is assessed over the complex numbers.",
+      "reviewer": "site-review-0b0aaU0Egvqo2ah93t1SQBLE5W2_P3ieDEItYATbN7w",
+      "scope": "The question is the author’s unnumbered existence question in the opening paragraph of Section Four. Its quantifiers range over arbitrary finite digraphs and the direct product defined before Corollary One point Three.",
+      "source_statement": "The opening paragraph of Section Four asks for an infinite family of non-diagonalizable vertex-primitive arc-transitive digraphs which do not come from digraph products."
+    },
+    "dependencies": "The source supplies the graph, group action, adjacency and product definitions. The reformulation uses finiteness of the isomorphism types at each order. The frozen target imports Mathlib for the underlying finite types, equivalences and matrices.",
+    "domains": "Vertex counts and bounds are natural numbers, arc relations live on finite vertex sets, automorphisms are vertex permutations, and adjacency matrices have complex coefficients.",
+    "nonvacuity": "Any fixed finite collection has bounded order, and the direct powers from the source eventually have a nontrivial product decomposition. A witness must meet every condition above the chosen bound.",
+    "preparer": "site-publication-ee3ea473eb16346a5360213ec7bc39e8aab219f7",
+    "reviewer": "site-review-0b0aaU0Egvqo2ah93t1SQBLE5W2_P3ieDEItYATbN7w",
+    "source_sha256": "0f8f487b66cdb6a6b6ca1ab397cf20fc7d0508d2c2565b76a170ba1559acd86f",
+    "target_digest": "ff7cc39d28510fcf5fbc3cfe7381014d7081536598fa9c76fdd0bf2a803f54ec"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andriaherimanana Sarobidy Razafimahatratra"
+    ],
+    "locator": "Section Four, opening paragraph",
+    "path": "README.md",
+    "prior_credit": "Andriaherimanana Sarobidy Razafimahatratra posed this question in the opening paragraph of Section Four. The paper gives an infinite family by direct products in Corollary One point Three.",
+    "revision": "ee3ea473eb16346a5360213ec7bc39e8aab219f7",
+    "sha256": "0f8f487b66cdb6a6b6ca1ab397cf20fc7d0508d2c2565b76a170ba1559acd86f"
+  },
+  "source_digest": "0f8f487b66cdb6a6b6ca1ab397cf20fc7d0508d2c2565b76a170ba1559acd86f",
+  "sources": {
+    "README.md": {
+      "sha256": "0f8f487b66cdb6a6b6ca1ab397cf20fc7d0508d2c2565b76a170ba1559acd86f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ vertexBound : ℕ,\n      ∃ (n : ℕ) (arc : Fin n → Fin n → Prop),\n        let isAutomorphism (e : Equiv.Perm (Fin n)) : Prop :=\n          ∀ u v, arc (e u) (e v) ↔ arc u v\n        let A : Matrix (Fin n) (Fin n) ℂ :=\n          fun u v => if arc u v then 1 else 0\n        vertexBound < n ∧\n        (∀ u, ¬ arc u u) ∧\n        (∀ u v, ∃ e : Equiv.Perm (Fin n), isAutomorphism e ∧ e u = v) ∧\n        (∀ R : Fin n → Fin n → Prop,\n          Equivalence R →\n          (∀ (e : Equiv.Perm (Fin n)), isAutomorphism e →\n            ∀ u v, R (e u) (e v) ↔ R u v) →\n          (∀ u v, R u v → u = v) ∨ (∀ u v, R u v)) ∧\n        (∀ u v s t, arc u v → arc s t →\n          ∃ e : Equiv.Perm (Fin n), isAutomorphism e ∧ e u = s ∧ e v = t) ∧\n        (¬ ∃ P D : Matrix (Fin n) (Fin n) ℂ,\n          IsUnit P ∧ (∀ u v, u ≠ v → D u v = 0) ∧ A * P = P * D) ∧\n        (∀ r s : ℕ, 1 < r → 1 < s →\n          ∀ (leftArc : Fin r → Fin r → Prop) (rightArc : Fin s → Fin s → Prop),\n            (∀ u, ¬ leftArc u u) →\n            (∀ v, ¬ rightArc v v) →\n            ¬ ∃ e : Fin n ≃ (Fin r × Fin s),\n              ∀ u v, arc u v ↔ leftArc (e u).1 (e v).1 ∧ rightArc (e u).2 (e v).2)\n",
+    "state": "preparing",
+    "target_digest": "ff7cc39d28510fcf5fbc3cfe7381014d7081536598fa9c76fdd0bf2a803f54ec"
+  },
+  "target_id": "proposition"
+}
